@@ -3,7 +3,7 @@
 ```yaml
 id: e2e-testing
 status: implemented
-version: 6
+version: 7
 owner: core
 related:
   - architecture
@@ -98,6 +98,11 @@ scenarios. The WordPress plugin's suite is separate
 - **REQ-14** — Navigation tolerates the **app navigating on its own** (bulk actions and summary
   panels reload the page). `gotoStable()` retries a navigation once, only on `net::ERR_ABORTED`;
   `gotoAssets`/`gotoTrash` route through it.
+- **REQ-webserver-graceful-shutdown** — Playwright stops the `webServer` with **SIGTERM**
+  (`gracefulShutdown`, 15 s), not its default SIGKILL. Why: under CI, `PHP_CLI_SERVER_WORKERS=4`
+  makes `serve` run `php -S` in its own process group. A SIGKILL to Playwright's group leaves that
+  server alive and holding the output pipes, so the run never ends after the last test. `serve`
+  traps SIGTERM and stops its server group itself. Windows ignores the option.
 
 ## Technical design
 
@@ -116,6 +121,7 @@ e2e:reset:        node tests/e2e/support/reseed.mjs      # migrate:fresh + E2eSe
 # playwright.config.js
 testDir:   ./tests/e2e
 webServer: php artisan config:clear && php artisan serve --env=e2e --host=127.0.0.1 --port=8100
+           # stopped with SIGTERM, 15 s grace (REQ-webserver-graceful-shutdown)
 baseURL:   E2E_BASE_URL ?? http://127.0.0.1:8100        # E2E_PORT overrides the port
 projects:  setup (global.setup.js) -> chromium (storageState = .auth/admin.json)
 

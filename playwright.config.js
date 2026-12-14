@@ -88,5 +88,10 @@ export default defineConfig({
         // Spread process.env explicitly so PATH (and therefore `php`) is kept.
         // PHP_CLI_SERVER_WORKERS is a no-op on Windows, hence CI-only.
         env: process.env.CI ? { ...process.env, PHP_CLI_SERVER_WORKERS: '4' } : { ...process.env },
+        // With workers >= 2 on Linux, `serve` runs `php -S` in its own process
+        // group, so Playwright's default SIGKILL of our group misses it and the
+        // run hangs on the still-open pipes. SIGTERM lets `serve` stop that
+        // group itself (REQ-webserver-graceful-shutdown). Ignored on Windows.
+        gracefulShutdown: { signal: 'SIGTERM', timeout: 15_000 },
     },
 });
