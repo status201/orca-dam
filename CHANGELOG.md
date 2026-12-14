@@ -7,10 +7,18 @@ Dates are in ISO 8601 (YYYY-MM-DD). Entries are grouped by release milestone.
 
 ## [Unreleased]
 
+---
+
+## [v1.10.0] — 2026-12 — Dorsal Fin
+
 ### Notes for upgrading from v1.9.0 Eye Patch
+- **No migrations, so no maintenance window is needed.** Deploy with `composer install` and `npm ci && npm run build`.
+- **Deploy step added: `git fetch --tags` after `git pull`.** Without it, System → Overview still shows the release but leaves out the `+N unreleased` count (see Added, and [DEPLOYMENT.md](DEPLOYMENT.md)).
 - **PHP 8.4.1 or newer is required, now stated in `composer.json` (`^8.4.1`, was `^8.3`).** Nothing new is demanded. The Symfony 8 packages Laravel 13 resolves to already required 8.4.1 in the v1.9.0 lock, so `composer install` from it already failed on 8.3. Check `php -v` on the server (and the FPM pool) before deploying if it was ever set up from the old "8.3+" docs.
 - **Passkeys registered before this release keep working.** The `laravel/passkeys` 0.3 upgrade (see Changed) changes the user-handle encoding only for new registrations.
 - **Rebuild the front-end assets (`npm ci && npm run build`)** for Font Awesome 7. Locally, run `npm run test:e2e:install` again: Playwright 1.65 needs a new Chromium build.
+- **Rebase any branch with a spec edit in flight.** 10 feature specs moved version in this release: `asset-cycle-navigation` (→4), `asset-trash` (→3), `dashboard` (→3), `e2e-testing` (→7), `error-handling` (→4), `rest-api` (→9), `security-invariants` (→5), `system-admin` (→9), `tags` (→7), `user-management` (→2).
+- **The WordPress plugin is released separately and stays at `wp-v0.4.9`.**
 
 ### Added
 - **ORCA version on the System overview.** The first card on System → Overview now shows the release the build is based on, e.g. `v1.9.0 "Eye Patch"`. A build with commits after that release adds `+8 unreleased · 6e26fb5`, and a build from a branch other than `main` also shows the branch. `npm run build` stamps the version from `git describe` and the CHANGELOG codename; without git the card reads *Unknown*. **Deploy step added:** `git fetch --tags` after `git pull` ([DEPLOYMENT.md](DEPLOYMENT.md)). A server whose local tags are older than its CHANGELOG still shows the right release, with the commit hash but no `+N` count, and the build prints a reminder to fetch the tags. Spec: [system-admin.md](specs/features/system-admin.md) REQ-orca-version-shown.
