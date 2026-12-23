@@ -19,7 +19,7 @@ source:
 
 A repeatable **playbook**, not a feature. Every new `__()` string needs a
 Dutch entry because `lang/nl.json` is project-owned and hand-maintained — the
-stock `lang:update`/`lang:add nl` would silently overwrite it (see
+stock `lang:update`/`lang:add` would silently overwrite it (see
 [ADR-009](../decisions/adr-009-project-owns-nl-json.md)). This is a
 two-file-minimum discipline (the `__()` call site + the `nl.json` entry), plus
 a JS injection step if the string needs to reach client-side code.
@@ -92,7 +92,7 @@ php artisan config:clear && php artisan test tests/Feature/TranslationIntegrityT
 
 ## Gotchas
 
-- **Never** run raw `php artisan lang:update` or `lang:add nl` — a PreToolUse
+- **Never** run raw `php artisan lang:update` or `lang:add` (any locale) — a PreToolUse
   hook blocks it, and it would overwrite every project translation in
   `nl.json` with laravel-lang's generic defaults. To refresh *framework*
   strings (validation/auth), use `php artisan lang:safe-update` instead — it

@@ -3,8 +3,7 @@
  * PreToolUse guard (Bash + PowerShell).
  *
  * Blocks raw laravel-lang publisher commands: they merge official
- * translations OVER existing project values in lang/nl.json with no way to
- * opt out (confirmed in publisher's Helpers/Arr.php::merge). A raw
+ * translations OVER existing project values in lang/nl.json. A raw
  * `lang:update` once reverted 26 ORCA translations ("Tags" -> "Labels",
  * passkey strings back to English).
  *
@@ -30,11 +29,10 @@ process.stdin.on('end', () => {
         process.exit(0);
     }
 
-    // lang:update / lang:reset always rewrite nl.json; lang:add only when
-    // (re-)adding the nl locale.
+    // All of these rewrite nl.json: lang:add refreshes every installed
+    // locale, whichever one it is asked to add.
     const dangerous
-        = /artisan\s+lang:(update|reset)\b/i.test(command)
-            || /artisan\s+lang:add\b[^&|;]*\bnl\b/i.test(command);
+        = /artisan\s+lang:(update|reset|add)\b/i.test(command);
 
     if (!dangerous) {
         process.exit(0);

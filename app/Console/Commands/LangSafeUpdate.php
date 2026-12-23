@@ -7,12 +7,12 @@ use Illuminate\Console\Command;
 /**
  * Wraps laravel-lang's `lang:update` so it can never overwrite project
  * translations in lang/nl.json: the publisher merges official values over
- * existing ones unconditionally (no protect/exclusion config exists), which
- * once reverted 26 ORCA translations ("Tags" -> "Labels", passkey strings
+ * existing ones unconditionally (its `skip` config can only exclude the whole
+ * file, which would also hold back new keys), which once reverted 26 ORCA translations ("Tags" -> "Labels", passkey strings
  * back to English, ...).
  *
  * Only lang/nl.json is project-owned; the lang/nl/*.php files are fully
- * package-managed and may be freely updated by laravel-lang (their aligned
+ * package-managed and may be freely updated by laravel-lang (the publisher's
  * formatting is canonical — lang/ is excluded from pint).
  *
  * lang:update also publishes English files (lang/en.json, lang/en/), which

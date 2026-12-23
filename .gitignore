@@ -37,6 +37,7 @@ storage/framework/views/
 /database/e2e.sqlite
 /database/e2e.sqlite-journal
 /storage/e2e/
+/storage/app/framework/
 /tests/e2e/.auth/
 /test-results/
 /playwright-report/

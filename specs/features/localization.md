@@ -3,7 +3,7 @@
 ```yaml
 id: localization
 status: implemented
-version: 5
+version: 6
 owner: core
 related:
   - architecture
@@ -21,7 +21,7 @@ source:
 ORCA is bilingual (`en`, `nl`). `SetLocale` resolves the locale per request with a three-tier
 fallback (user preference → global setting → config). Framework strings come from the
 `laravel-lang/common` dev dependency; ORCA's own strings live in project-owned `lang/nl.json`, which
-stock `lang:update`/`lang:add nl` would clobber ([ADR-009](../decisions/adr-009-project-owns-nl-json.md)).
+stock `lang:update`/`lang:add` would clobber ([ADR-009](../decisions/adr-009-project-owns-nl-json.md)).
 This spec owns the locale conventions.
 
 ## Requirements
@@ -39,7 +39,7 @@ This spec owns the locale conventions.
 - **REQ-3** — `lang/nl.json` is project-owned and hand-maintained. Every new `__()`
   string added to `app/` or `resources/views/` gets a Dutch entry, inserted in
   alphabetical order. Refreshing framework translations goes through
-  `php artisan lang:safe-update`, never raw `lang:update`/`lang:add nl` (blocked by a
+  `php artisan lang:safe-update`, never raw `lang:update`/`lang:add <any locale>` (blocked by a
   PreToolUse hook; guarded further by `TranslationIntegrityTest`'s sentinel keys +
   completeness check).
 - **REQ-4** — JS-side toasts/UI strings reach the client via **three** distinct
