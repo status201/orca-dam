@@ -7,6 +7,12 @@ Dates are in ISO 8601 (YYYY-MM-DD). Entries are grouped by release milestone.
 
 ## [Unreleased]
 
+### Security
+- **Symfony 8.2.1 → 8.2.2, Guzzle 8.7 → 8.8.1 and CommonMark 2.10 → 2.11.1 (lock-only), clearing 36 advisories in nine packages.** 34 are in seven Symfony components: `http-foundation` and `http-kernel` (8 each), `serializer` (7), `mime` (5), `routing` (3), `mailer` (2) and `error-handler`. The one closest to ORCA is CVE-2026-149603 in `http-foundation`: a crafted multipart request could make an uploaded file point to any file on the server, and every upload form and the upload API take multipart requests. **Deploy this one soon.** `mime` and `mailer` sit under the password-reset mail. ORCA configures no trusted proxies and doesn't use `HttpCache`, `UriSigner` or the Serializer directly, and it renders only its own Markdown files. The same in-range refresh moves the framework to 13.49 (which also fixes a file-validation bypass and escapes more Blade and mail output), the AWS SDK to 3.415, Intervention Image to 4.4.4, php-jwt to 7.3, Pest to 5.5 and PHPStan to 2.4, and takes a patch release of `laravel/passkeys`. Three dev-only `laravel-lang/native-*` packages stay on their existing lock entries: upstream has since marked them abandoned, which `composer audit` fails on, and they go with the next laravel-lang major.
+
+### Fixed
+- **Five passkey error messages were still English in the Dutch UI**, among them the ones for a passkey that can't be registered or isn't recognised. A failed registration check now shows a message instead of a server error (the `laravel/passkeys` patch release, [passkeys.md](specs/features/passkeys.md) Background).
+
 ---
 
 ## [v1.10.0] — 2026-12 — Dorsal Fin
