@@ -3,7 +3,7 @@
 ```yaml
 id: security-invariants
 status: implemented
-version: 5
+version: 6
 owner: core
 related:
   - architecture
@@ -100,9 +100,7 @@ until a human edits that allowlist.
   composer: an **abandoned** package (exit 2) may be exempted by name in `composer.json`'s
   `config.audit.ignore-abandoned` only when it is transitive, no replacement is possible because a
   dependent still requires it, and the dependent's latest release still does. Advisories against it
-  still fail. Current entries: `dragon-code/support` and `dragon-code/contracts` (dev-only, via
-  `laravel-lang/common`); they go when laravel-lang drops them or `lang:safe-update` no longer needs
-  `laravel-lang/common`.
+  still fail. There are no current entries.
 
 - **REQ-9** — **The bootstrap seeder cannot mint a published-credential admin.** `AdminUserSeeder`
   is a documented production step ([DEPLOYMENT.md](../../DEPLOYMENT.md)). Under
