@@ -14,11 +14,11 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@wordpress/env": "^12.3.0",
-    "@wordpress/scripts": "^37.3.0"
+    "@wordpress/env": "^12.4.1",
+    "@wordpress/scripts": "^38.0.1"
   },
   "dependencies": {
-    "@wordpress/components": "^45.1.0",
+    "@wordpress/components": "^45.2.1",
     "@wordpress/element": "^10.0.0",
     "@wordpress/i18n": "^7.0.0"
   },
