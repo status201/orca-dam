@@ -35,7 +35,8 @@ a hex-encoded user handle (iOS Safari corrupted binary ones); existing passkeys 
 because an assertion is checked against the handle stored with the credential. A WebAuthn
 assertion failure (bad signature, mismatched handle) now arrives as `InvalidPasskeyException`
 instead of a raw library exception, so ORCA's login controller answers it like any failed
-passkey: a 422 with its own translated message, counted by the rate limiter.
+passkey: a 422 with its own translated message, counted by the rate limiter. A failed
+attestation at registration raises it too (from 0.3.1) and gets a 422 with the package's message.
 
 ## Requirements
 
